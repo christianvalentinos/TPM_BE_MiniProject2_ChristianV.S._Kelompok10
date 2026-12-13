@@ -1,0 +1,626 @@
+{
+    "info": {
+        "_postman_id": "be60a9ba-2e78-4ed1-a8e9-76f603a25de4",
+        "name": "Mini Project 2 - Scouting API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "description": ""
+    },
+    "item": [
+        {
+            "name": "GET all positions - 200",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions",
+                    "path": [
+                        "api",
+                        "positions"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                }
+            }
+        },
+        {
+            "name": "GET all players - 200",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                }
+            }
+        },
+        {
+            "name": "GET player by id - 200",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/1",
+                    "path": [
+                        "api",
+                        "players",
+                        "1"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                }
+            }
+        },
+        {
+            "name": "GET position by id - 200",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions/6",
+                    "path": [
+                        "api",
+                        "positions",
+                        "6"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                }
+            }
+        },
+        {
+            "name": "POST player - 201",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\r\n  \"nama\": \"Pemain Uji\",\r\n  \"usia\": 20,\r\n  \"kaki\": \"Kanan\",\r\n  \"rating\": 80,\r\n  \"harga\": 15.5,\r\n  \"positionId\": 3\r\n}"
+                }
+            }
+        },
+        {
+            "name": "POST position - 201",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions",
+                    "path": [
+                        "api",
+                        "positions"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\r\n  \"kode\": \"CM\",\r\n  \"nama\": \"Central Midfielder\"\r\n}"
+                }
+            }
+        },
+        {
+            "name": "PUT position - 200",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions/6",
+                    "path": [
+                        "api",
+                        "positions",
+                        "6"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\r\n  \"kode\": \"CM\",\r\n  \"nama\": \"Center Midfielder\"\r\n}"
+                }
+            }
+        },
+        {
+            "name": "PUT player - 200",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/26",
+                    "path": [
+                        "api",
+                        "players",
+                        "26"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "DELETE position - 204",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions/6",
+                    "path": [
+                        "api",
+                        "positions",
+                        "6"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"kode\": \"CM\",\n  \"nama\": \"Center Midfielder\"\n}"
+                }
+            }
+        },
+        {
+            "name": "DELETE player - 204",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/26",
+                    "path": [
+                        "api",
+                        "players",
+                        "26"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "GET player not found - 404",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/9999",
+                    "path": [
+                        "api",
+                        "players",
+                        "9999"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "GET player invalid id - 400",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/abc",
+                    "path": [
+                        "api",
+                        "players",
+                        "abc"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "GET route unknown - 404",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/unknown",
+                    "path": [
+                        "api",
+                        "unknown"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "DELETE player not found - 404",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/9999",
+                    "path": [
+                        "api",
+                        "players",
+                        "9999"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "GET position not found - 404",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions/9999",
+                    "path": [
+                        "api",
+                        "positions",
+                        "9999"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 85,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "POST player invalid body - 400",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\r\n  \"nama\": \"\",\r\n  \"usia\": 20,\r\n  \"kaki\": \"Tengah\",\r\n  \"rating\": 150,\r\n  \"harga\": 10,\r\n  \"positionId\": 3\r\n}"
+                }
+            }
+        },
+        {
+            "name": "POST player empty body - 400",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                }
+            }
+        },
+        {
+            "name": "PUT player not found - 404",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/players/9999",
+                    "path": [
+                        "api",
+                        "players",
+                        "9999"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 80,\n  \"harga\": 15.5,\n  \"positionId\": 3\n}"
+                }
+            }
+        },
+        {
+            "name": "POST player invalid position - 400",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\n  \"nama\": \"Pemain Uji\",\n  \"usia\": 20,\n  \"kaki\": \"Kanan\",\n  \"rating\": 80,\n  \"harga\": 15.5,\n  \"positionId\": 999\n}"
+                }
+            }
+        },
+        {
+            "name": "POST position duplicate - 400",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions",
+                    "path": [
+                        "api",
+                        "positions"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"kode\": \"GK\", \"nama\": \"Kiper\" }"
+                }
+            }
+        },
+        {
+            "name": "POST position invalid body - 400",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions",
+                    "path": [
+                        "api",
+                        "positions"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"kode\": \"\", \"nama\": \"\" }"
+                }
+            }
+        },
+        {
+            "name": "PUT position not found - 404",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions/9999",
+                    "path": [
+                        "api",
+                        "positions",
+                        "9999"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"kode\": \"XX\", \"nama\": \"Uji\" }"
+                }
+            }
+        },
+        {
+            "name": "DELETE position in use - 400",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost:3000/api/positions/1",
+                    "path": [
+                        "api",
+                        "positions",
+                        "1"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"kode\": \"XX\", \"nama\": \"Uji\" }"
+                }
+            }
+        },
+        {
+            "name": "POST invalid json - 400",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/api/players",
+                    "path": [
+                        "api",
+                        "players"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{ \"nama\":"
+                }
+            }
+        }
+    ]
+}

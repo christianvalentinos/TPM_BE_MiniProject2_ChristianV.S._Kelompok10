@@ -4,11 +4,23 @@ const createCell = (text) => {
 	return td;
 };
 
-export const renderTable = (scoutsList, { onEdit, onDelete }) => {
+export const renderPositionOptions = (positions) => {
+	const select = document.querySelector("#posisi");
+	select.replaceChildren();
+
+	positions.forEach((position) => {
+		const option = document.createElement("option");
+		option.value = String(position.id);
+		option.textContent = position.nama;
+		select.append(option);
+	});
+};
+
+export const renderTable = (playersList, { onEdit, onDelete }) => {
 	const tbody = document.querySelector("#scout-table-body");
 	tbody.replaceChildren();
 
-	scoutsList.forEach((player) => {
+	playersList.forEach((player) => {
 		const tr = document.createElement("tr");
 
 		const hargaLabel = `${player.harga} juta`;
@@ -30,7 +42,7 @@ export const renderTable = (scoutsList, { onEdit, onDelete }) => {
 		tr.append(
 			createCell(player.nama),
 			createCell(String(player.usia)),
-			createCell(player.posisi),
+			createCell(player.position.kode),
 			createCell(player.kaki),
 			createCell(String(player.rating)),
 			createCell(hargaLabel),

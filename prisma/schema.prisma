@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Kaki {
+  Kiri
+  Kanan
+}
+
+model Position {
+  id        Int      @id @default(autoincrement())
+  kode      String   @unique @db.VarChar(5)
+  nama      String   @db.VarChar(50)
+  players   Player[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Player {
+  id         Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(150)
+  usia       Int
+  kaki       Kaki
+  rating     Int
+  harga      Float
+  positionId Int
+  position   Position @relation(fields: [positionId], references: [id], onDelete: Restrict)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([positionId])
+}

@@ -1,19 +1,20 @@
 import {
-	getScouts,
-	findScoutById,
-	addScout,
-	updateScout,
-	deleteScout
-} from "./data/state.js";
+	fetchPositions,
+	fetchPlayers,
+	createPlayer,
+	updatePlayer,
+	deletePlayer
+} from "./api/api.js";
 import { validateInput } from "./utils/helpers.js";
-import { simulateSaveProcess } from "./utils/asyncSim.js";
 import {
 	renderTable,
 	renderErrors,
+	renderPositionOptions,
 	setStatusMessage
 } from "./ui/render.js";
 
 const form = document.querySelector("#scout-form");
+const submitBtn = form.querySelector("button[type='submit']");
 const editIdInput = document.querySelector("#edit-id");
 const namaInput = document.querySelector("#nama");
 const usiaInput = document.querySelector("#usia");
@@ -22,14 +23,28 @@ const kakiInput = document.querySelector("#kaki");
 const ratingInput = document.querySelector("#rating");
 const hargaInput = document.querySelector("#harga");
 
+let players = [];
+
+const refreshTable = () => {
+	renderTable(players, {
+		onEdit: handleEditClick,
+		onDelete: handleDeleteClick
+	});
+};
+
+const loadPlayers = async () => {
+	players = await fetchPlayers();
+	refreshTable();
+};
+
 const handleEditClick = (id) => {
-	const player = findScoutById(id);
+	const player = players.find((item) => item.id === id);
 	if (!player) return;
 
 	editIdInput.value = String(player.id);
 	namaInput.value = player.nama;
 	usiaInput.value = String(player.usia);
-	posisiInput.value = player.posisi;
+	posisiInput.value = String(player.positionId);
 	kakiInput.value = player.kaki;
 	ratingInput.value = String(player.rating);
 	hargaInput.value = String(player.harga);
@@ -41,20 +56,12 @@ const handleEditClick = (id) => {
 const handleDeleteClick = async (id) => {
 	try {
 		setStatusMessage("Menghapus data...");
-		const msg = await simulateSaveProcess("menghapus");
-		deleteScout(id);
-		refreshApp();
-		setStatusMessage(msg);
+		await deletePlayer(id);
+		await loadPlayers();
+		setStatusMessage("Berhasil menghapus data pemain.");
 	} catch (error) {
-		setStatusMessage(error.message);
+		setStatusMessage(`Gagal: ${error.message}`);
 	}
-};
-
-const refreshApp = () => {
-	renderTable(getScouts(), {
-		onEdit: handleEditClick,
-		onDelete: handleDeleteClick
-	});
 };
 
 form.addEventListener("submit", async (event) => {
@@ -63,10 +70,10 @@ form.addEventListener("submit", async (event) => {
 	const formData = {
 		nama: namaInput.value.trim(),
 		usia: Number(usiaInput.value),
-		posisi: posisiInput.value,
 		kaki: kakiInput.value,
 		rating: Number(ratingInput.value),
-		harga: Number(hargaInput.value)
+		harga: Number(hargaInput.value),
+		positionId: Number(posisiInput.value)
 	};
 
 	const { isValid, errors } = validateInput(formData);
@@ -80,24 +87,38 @@ form.addEventListener("submit", async (event) => {
 	const editId = editIdInput.value;
 
 	try {
+		submitBtn.disabled = true;
 		setStatusMessage("Menyimpan ke server...");
 
 		if (editId) {
-			const msg = await simulateSaveProcess("memperbarui");
-			updateScout(Number(editId), formData);
-			setStatusMessage(msg);
+			await updatePlayer(Number(editId), formData);
 		} else {
-			const msg = await simulateSaveProcess("menambahkan");
-			addScout(formData);
-			setStatusMessage(msg);
+			await createPlayer(formData);
 		}
 
 		form.reset();
 		editIdInput.value = "";
-		refreshApp();
+		await loadPlayers();
+		setStatusMessage(
+			editId ? "Berhasil memperbarui data pemain." : "Berhasil menambahkan data pemain."
+		);
 	} catch (error) {
-		setStatusMessage(error.message);
+		setStatusMessage(`Gagal: ${error.message}`);
+	} finally {
+		submitBtn.disabled = false;
 	}
 });
 
-refreshApp();
+const init = async () => {
+	try {
+		setStatusMessage("Memuat data dari server...");
+		const positions = await fetchPositions();
+		renderPositionOptions(positions);
+		await loadPlayers();
+		setStatusMessage("");
+	} catch (error) {
+		setStatusMessage(`Gagal memuat data: ${error.message}`);
+	}
+};
+
+init();
